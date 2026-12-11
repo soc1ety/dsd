@@ -1,5 +1,4 @@
-# dead simple dashboard
----
+# dead simple dashboard  
 # What is it 
 When you want to gather all your services running locally or on a VPS and you don't want to bother with a whole homepage tool such as Dashy.  
 Everything is contained in a single ± 150 LoC `.html` file. 
