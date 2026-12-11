@@ -43,4 +43,4 @@ The colors can be changed through the CSS variables at the top of the `<style>` 
 "do whatever you want with it I don't really care" license 
 ---
 # Screenshot
-TBA
+![Dashboard Screenshot](./images/dsd.png)

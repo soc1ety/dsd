@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+<style>
+  :root {
+    --bg: #f5f5f4;
+    --surface: #ffffff;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --accent: #0f766e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917;
+      --surface: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #44403c;
+      --accent: #5eead4;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { width: 100%; max-width: 720px; }
+  h1 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 1rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  a.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  a.tile:hover, a.tile:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    outline: none;
+  }
+  .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--border);
+    color: var(--text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    overflow: hidden;
+  }
+  .icon img { width: 32px; height: 32px; }
+  .name { font-size: 0.95rem; font-weight: 500; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Services</h1>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+  // Edit this list. `icon` is an optional image URL (e.g. the service's favicon);
+  // if omitted or if it fails to load, the first letter of the name is shown.
+  const services = [
+    { name: "Calibre-Web", url: "https://books.example.com", icon: "" },
+    { name: "Vaultwarden", url: "https://vault.example.com", icon: "" },
+    { name: "Miniflux",    url: "https://feed.example.com",  icon: "" },
+    { name: "Wiki",        url: "https://wiki.example.com",  icon: "" }
+  ];
+
+  const grid = document.getElementById("grid");
+
+  for (const s of services) {
+    const a = document.createElement("a");
+    a.className = "tile";
+    a.href = s.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+
+    const icon = document.createElement("div");
+    icon.className = "icon";
+
+    const fallback = () => {
+      icon.innerHTML = "";
+      icon.textContent = s.name.charAt(0).toUpperCase();
+    };
+
+    if (s.icon) {
+      const img = document.createElement("img");
+      img.src = s.icon;
+      img.alt = "";
+      img.onerror = fallback;
+      icon.appendChild(img);
+    } else {
+      fallback();
+    }
+
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = s.name;
+
+    a.append(icon, name);
+    grid.appendChild(a);
+  }
+</script>
+</body>
+</html>
