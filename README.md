@@ -37,10 +37,9 @@ const services = [
 
 The colors can be changed through the CSS variables at the top of the `<style>` block (`--bg`, `--surface`, `--accent`, ...).
 
----
-# License
-
-"do whatever you want with it I don't really care" license 
----
-# Screenshot
-![Dashboard Screenshot](./images/dsd.png)
+---  
+# Screenshot  
+![Dashboard Screenshot](./images/dsd.png)  
+---  
+# License  
+"do whatever you want i don't care" license
